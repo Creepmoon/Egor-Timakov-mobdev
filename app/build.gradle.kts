@@ -4,17 +4,23 @@ plugins {
 }
 
 android {
-    namespace = "io.github.mobdev"
+    namespace = "io.github.mobdev.calculator"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.mobdev"
+        applicationId = "io.github.mobdev.calculator"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    android {
+
+        buildFeatures {
+            viewBinding = true
+        }
     }
 
     buildTypes {
