@@ -7,6 +7,8 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
+import io.github.mobdev.R
+import io.github.mobdev.data.local.PendingMessageStorage
 import io.github.mobdev.databinding.ItemMessageBinding
 import io.github.mobdev.data.model.Message
 import io.github.mobdev.network.NetworkClient
@@ -32,9 +34,14 @@ class MessageAdapter(
             binding.senderName.text = message.from
             val text = message.data.Text?.text
             val imageLink = message.data.Image?.link
+            val isPending = message.id.startsWith(PendingMessageStorage.PENDING_ID_PREFIX)
             if (!text.isNullOrBlank()) {
                 binding.messageText.visibility = View.VISIBLE
-                binding.messageText.text = text
+                binding.messageText.text = if (isPending) {
+                    text + binding.root.context.getString(R.string.pending_message_suffix)
+                } else {
+                    text
+                }
             } else {
                 binding.messageText.visibility = View.GONE
             }

@@ -3,10 +3,8 @@ package io.github.mobdev.ui.login
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.mobdev.data.ChatRepository
+import io.github.mobdev.MobdevApp
 import io.github.mobdev.data.InvalidCredentialsException
-import io.github.mobdev.data.SessionStorage
-import io.github.mobdev.network.NetworkClient
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -20,7 +18,7 @@ data class LoginUiState(
 
 class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val repository = ChatRepository(NetworkClient.api, SessionStorage(application))
+    private val repository = MobdevApp.from(application).repository
 
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()

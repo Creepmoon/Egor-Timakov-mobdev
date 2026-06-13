@@ -161,7 +161,7 @@ class MainActivity : AppCompatActivity() {
             this,
             object : OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
-                    when (val screen = mainViewModel.uiState.value.screen) {
+                    when (mainViewModel.uiState.value.screen) {
                         is AppScreen.Image -> mainViewModel.closeImage()
                         is AppScreen.Messages -> {
                             if (isTwoPane) {

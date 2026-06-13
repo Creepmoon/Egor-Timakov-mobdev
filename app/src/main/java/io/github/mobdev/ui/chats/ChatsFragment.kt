@@ -45,6 +45,7 @@ class ChatsFragment : Fragment() {
                 launch {
                     chatsViewModel.uiState.collect { state ->
                         binding.progress.visibility = if (state.isLoading) View.VISIBLE else View.GONE
+                        binding.offlineBanner.visibility = if (state.isOffline) View.VISIBLE else View.GONE
                         adapter.submitList(state.channels)
                     }
                 }

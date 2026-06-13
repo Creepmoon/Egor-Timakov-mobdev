@@ -3,8 +3,7 @@ package io.github.mobdev.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.mobdev.data.ChatRepository
-import io.github.mobdev.data.SessionStorage
+import io.github.mobdev.MobdevApp
 import io.github.mobdev.network.NetworkClient
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,8 +13,7 @@ import kotlinx.coroutines.launch
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val sessionStorage = SessionStorage(application)
-    private val repository = ChatRepository(NetworkClient.api, sessionStorage)
+    private val repository = MobdevApp.from(application).repository
 
     private val _uiState = MutableStateFlow(AppUiState())
     val uiState: StateFlow<AppUiState> = _uiState.asStateFlow()
